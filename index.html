@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
 <title>Hotel Green Breeze – Lohegaon, Pune</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +87,7 @@ nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 4rem;display:flex
 .room-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid rgba(26,58,42,0.07);}
 .room-price{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-deep);}
 .room-price span{font-family:'DM Sans',sans-serif;font-size:0.72rem;color:var(--text-muted);}
-.btn-sm{background:var(--green-deep);color:var(--cream);padding:0.5rem 1rem;border-radius:2px;font-size:0.78rem;text-decoration:none;transition:background 0.2s;}
+.btn-sm{background:var(--green-deep);color:var(--cream);padding:0.5rem 1rem;border-radius:2px;font-size:0.78rem;text-decoration:none;transition:background 0.2s;display:inline-flex;align-items:center;gap:0.2rem;cursor:pointer;border:none;font-family:inherit;}
 .btn-sm:hover{background:var(--green-light);}
 
 .menu-sec{padding:7rem 4rem;background:var(--ivory);}
@@ -140,19 +140,36 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
 @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
 
+/* Enhanced mobile optimization */
 @media(max-width:900px){
   nav{padding:1rem 1.5rem;}
   .nav-links{display:none;}
   .hamburger{display:flex;}
   .nav-links.open{display:flex;flex-direction:column;position:fixed;top:65px;left:0;right:0;background:rgba(26,58,42,0.98);padding:1.5rem;gap:1rem;border-bottom:1px solid rgba(109,184,136,0.15);}
   .hero-content{padding:0 1.5rem;}
-  .hero-stats{left:1.5rem;right:1.5rem;gap:1.5rem;}
-  .strip{padding:1rem 1.5rem;gap:1.5rem;}
+  .hero-stats{left:1.5rem;right:1.5rem;gap:1.5rem;flex-wrap:wrap;bottom:1.5rem;}
+  .hero-stat{min-width:70px;}
+  .strip{padding:1rem 1.5rem;gap:1.2rem;}
   .about,.rooms,.menu-sec,.location{padding:4rem 1.5rem;}
   .about,.loc-inner{grid-template-columns:1fr;}
   .rooms-grid{grid-template-columns:1fr;}
   .contact-cards{grid-template-columns:1fr;}
   footer{flex-direction:column;text-align:center;padding:1.5rem;}
+  .hero-btns .btn-primary, .hero-btns .btn-outline{padding:0.75rem 1.2rem;font-size:0.85rem;}
+  .room-footer{flex-wrap:wrap;gap:0.8rem;}
+  .btn-sm{padding:0.6rem 1rem;}
+  .map-box{height:320px;}
+  .loc-item-text{font-size:0.75rem;}
+  .section-title{font-size:clamp(1.6rem,5vw,2.2rem);}
+}
+
+@media(max-width:480px){
+  .hero-stats{gap:0.8rem;}
+  .hero-stat-num{font-size:1.2rem;}
+  .hero-stat-label{font-size:0.6rem;}
+  .menu-tabs{gap:0.4rem;}
+  .mtab{padding:0.4rem 0.8rem;font-size:0.7rem;}
+  .mgrid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -168,7 +185,7 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
     <li><a href="#rooms">Rooms</a></li>
     <li><a href="#menu">Restaurant</a></li>
     <li><a href="#location">Contact</a></li>
-    <li><a href="tel:7744929342" class="nav-cta">Book Now</a></li>
+    <li><a href="javascript:void(0)" class="nav-cta" id="navBookNowBtn">Book Now</a></li>
   </ul>
   <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
     <span></span><span></span><span></span>
@@ -185,7 +202,7 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
     <p class="hero-sub">Comfort, food & warmth — all under one roof.</p>
     <p class="hero-desc">Hotel Green Breeze offers clean, affordable rooms with 24-hour room service and a full in-house restaurant. Located in Lohegaon — minutes from the airport, close to the city.</p>
     <div class="hero-btns">
-      <a href="tel:7744929342" class="btn-primary">📞 Book a Room</a>
+      <a href="javascript:void(0)" class="btn-primary" id="heroBookBtn">📞 Book a Room</a>
       <a href="#menu" class="btn-outline">🍽 View Menu</a>
     </div>
   </div>
@@ -248,7 +265,7 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
         <div class="room-perks"><span class="perk">AC</span><span class="perk">TV</span><span class="perk">Room Service</span><span class="perk">Housekeeping</span></div>
         <div class="room-footer">
           <div class="room-price">₹858<span>/night</span></div>
-          <a href="tel:7744929342" class="btn-sm">Book Now</a>
+          <button class="btn-sm bookNowBtn" data-room="Super Deluxe Room">📞 Book Now</button>
         </div>
       </div>
     </div>
@@ -260,7 +277,7 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
         <div class="room-perks"><span class="perk">AC</span><span class="perk">TV</span><span class="perk">Room Service</span></div>
         <div class="room-footer">
           <div class="room-price">₹750<span>/night</span></div>
-          <a href="tel:7744929342" class="btn-sm">Book Now</a>
+          <button class="btn-sm bookNowBtn" data-room="Standard Double Room">📞 Book Now</button>
         </div>
       </div>
     </div>
@@ -272,7 +289,7 @@ footer{background:#0f2218;padding:2rem 4rem;display:flex;justify-content:space-b
         <div class="room-perks"><span class="perk">Fan</span><span class="perk">TV</span><span class="perk">Shared Amenities</span></div>
         <div class="room-footer">
           <div class="room-price">₹550<span>/night</span></div>
-          <a href="tel:7744929342" class="btn-sm">Book Now</a>
+          <button class="btn-sm bookNowBtn" data-room="Budget Single Room">📞 Book Now</button>
         </div>
       </div>
     </div>
@@ -411,6 +428,70 @@ function switchTab(id,btn){
   document.getElementById('tab-'+id).classList.add('active');
   btn.classList.add('active');
 }
+
+// -------- WHATSAPP BOOKING FUNCTION (FULLY FUNCTIONAL) ----------
+// Hotel WhatsApp number (primary contact number as per design: 7744929342)
+const HOTEL_WHATSAPP = "917744929342";   // International format without '+' for wa.me (India +91)
+const DEFAULT_MSG = "I would like to book a room at your hotel. Please share availability and rates. Thank you! 🌿";
+
+function openWhatsAppBooking(roomName = null) {
+  let message = DEFAULT_MSG;
+  if (roomName) {
+    message = `I would like to book a room at your hotel. Specifically interested in "${roomName}". Please share availability and details. Thank you! 🌿`;
+  }
+  const encodedMsg = encodeURIComponent(message);
+  // Using wa.me URL for best mobile/desktop compatibility (opens WhatsApp)
+  const waUrl = `https://wa.me/${HOTEL_WHATSAPP}?text=${encodedMsg}`;
+  window.open(waUrl, '_blank');
+}
+
+// Attach event listeners to all "Book Now" buttons across the site
+document.addEventListener('DOMContentLoaded', function() {
+  // 1. Hero section main book button
+  const heroBookBtn = document.getElementById('heroBookBtn');
+  if(heroBookBtn) {
+    heroBookBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      openWhatsAppBooking();
+    });
+  }
+  
+  // 2. Navigation bar book now button (updated to use same logic)
+  const navBookBtn = document.getElementById('navBookNowBtn');
+  if(navBookBtn) {
+    navBookBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      openWhatsAppBooking();
+    });
+  }
+  
+  // 3. All book now buttons inside room cards (with optional room name)
+  const roomBookBtns = document.querySelectorAll('.bookNowBtn');
+  roomBookBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const room = this.getAttribute('data-room') || null;
+      openWhatsAppBooking(room);
+    });
+  });
+  
+  // 4. Also any legacy "Book Now" links that might be inside room-footer? we already handled .btn-sm.bookNowBtn
+  // Additionally, if any other generic .btn-sm that were originally <a> but we replaced with buttons, but ensure none left.
+  // For safety, also look for any link that says "Book Now" inside rooms section, but we used buttons now. perfect.
+  
+  // 5. Also "📞 Book a Room" from hero-btns is already #heroBookBtn, done.
+  
+  // ensure hamburger menu closes on link click for better mobile UX
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const menuContainer = document.getElementById('navLinks');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if(menuContainer.classList.contains('open')) {
+        menuContainer.classList.remove('open');
+      }
+    });
+  });
+});
 </script>
 </body>
 </html>
